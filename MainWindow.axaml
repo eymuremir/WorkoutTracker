@@ -1,0 +1,125 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="WorkoutTracker.MainWindow"
+        Title="Antrenman ve Gelişim Günlüğü"
+        Width="1000" Height="740"
+        MinWidth="880" MinHeight="660"
+        WindowStartupLocation="CenterScreen">
+
+    <!-- Üst satır: iki sütunlu içerik, alt satır: durum mesajı çubuğu -->
+    <Grid RowDefinitions="*,Auto">
+
+        <Grid Grid.Row="0" ColumnDefinitions="330,*" Margin="12">
+
+            <!-- SOL PANEL: arama, filtre ve kayıt listesi -->
+            <DockPanel Grid.Column="0" Margin="0,0,12,0">
+                <StackPanel DockPanel.Dock="Top" Spacing="8">
+                    <TextBlock Text="Kayıtlar" FontSize="20" FontWeight="Bold" />
+
+                    <TextBox x:Name="SearchBox"
+                             Watermark="Hareket adına göre ara..."
+                             TextChanged="OnSearchTextChanged" />
+
+                    <ComboBox x:Name="FilterCombo"
+                              HorizontalAlignment="Stretch"
+                              SelectedIndex="0"
+                              SelectionChanged="OnFilterSelectionChanged">
+                        <ComboBoxItem Content="Tümü" />
+                        <ComboBoxItem Content="Göğüs" />
+                        <ComboBoxItem Content="Sırt" />
+                        <ComboBoxItem Content="Bacak" />
+                        <ComboBoxItem Content="Omuz" />
+                        <ComboBoxItem Content="Kol" />
+                        <ComboBoxItem Content="Karın" />
+                    </ComboBox>
+
+                    <Button x:Name="ClearFilterButton"
+                            Content="Filtreyi Temizle"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Click="OnClearFilterClick" />
+
+                    <TextBlock x:Name="CountText" Foreground="Gray" FontSize="12" />
+                </StackPanel>
+
+                <ListBox x:Name="RecordList"
+                         Margin="0,8,0,0"
+                         SelectionChanged="OnRecordSelected">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Spacing="2" Margin="2">
+                                <TextBlock Text="{Binding ExerciseName}" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding ListSubtitle}" FontSize="12" Foreground="Gray" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+
+            <!-- SAĞ PANEL: form, butonlar ve ayrıntı kartı -->
+            <ScrollViewer Grid.Column="1">
+                <StackPanel Spacing="10" Margin="0,0,8,0">
+                    <TextBlock Text="Antrenman Bilgileri" FontSize="20" FontWeight="Bold" />
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Hareket Adı *" />
+                        <TextBox x:Name="ExerciseBox" Watermark="Örn: Bench Press" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Kas Grubu *" />
+                        <ComboBox x:Name="MuscleCombo" HorizontalAlignment="Stretch" PlaceholderText="Seçiniz">
+                            <ComboBoxItem Content="Göğüs" />
+                            <ComboBoxItem Content="Sırt" />
+                            <ComboBoxItem Content="Bacak" />
+                            <ComboBoxItem Content="Omuz" />
+                            <ComboBoxItem Content="Kol" />
+                            <ComboBoxItem Content="Karın" />
+                        </ComboBox>
+                    </StackPanel>
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                        <StackPanel Grid.Column="0" Spacing="4">
+                            <TextBlock Text="Set (1-20) *" />
+                            <TextBox x:Name="SetsBox" Watermark="Örn: 4" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Spacing="4">
+                            <TextBlock Text="Tekrar (1-100) *" />
+                            <TextBox x:Name="RepsBox" Watermark="Örn: 10" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Spacing="4">
+                            <TextBlock Text="Ağırlık kg (0-500) *" />
+                            <TextBox x:Name="WeightBox" Watermark="Örn: 62,5" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Not (opsiyonel)" />
+                        <TextBox x:Name="NotesBox" AcceptsReturn="True" Height="70" TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <WrapPanel>
+                        <Button x:Name="AddButton" Content="Ekle" Width="120" Margin="0,0,8,8" Click="OnAddClick" />
+                        <Button x:Name="UpdateButton" Content="Güncelle" Width="120" Margin="0,0,8,8" Click="OnUpdateClick" />
+                        <Button x:Name="DeleteButton" Content="Sil" Width="120" Margin="0,0,8,8" Click="OnDeleteClick" />
+                        <Button x:Name="NewButton" Content="Seçimi Temizle / Yeni Kayıt" Margin="0,0,8,8" Click="OnNewClick" />
+                    </WrapPanel>
+
+                    <!-- Seçili kaydın ayrıntı kartı -->
+                    <Border Background="#F3F6FA" BorderBrush="#D5DCE6" BorderThickness="1"
+                            CornerRadius="6" Padding="14">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Seçili Kayıt Ayrıntısı" FontWeight="Bold" FontSize="15" />
+                            <TextBlock x:Name="DetailText" TextWrapping="Wrap" LineHeight="22" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- ALT DURUM ÇUBUĞU: yeşil = başarılı, kırmızı = hata -->
+        <Border x:Name="StatusBorder" Grid.Row="1" Padding="12,8" Background="#ECEFF3">
+            <TextBlock x:Name="StatusText" Text="Hazır." TextWrapping="Wrap" />
+        </Border>
+    </Grid>
+</Window>
